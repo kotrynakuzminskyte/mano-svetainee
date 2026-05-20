@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kino Zona</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#141414;
+    color:white;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(10,10,10,0.85);
+    backdrop-filter:blur(8px);
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2rem;
+    color:#ffcc00;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#ffcc00;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    padding:120px 80px;
+    gap:50px;
+
+    background:
+    linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba')
+    center/cover no-repeat;
+}
+
+.hero-text h1{
+    font-size:6rem;
+    line-height:1;
+    font-family:'Bebas Neue',sans-serif;
+    color:#ffcc00;
+}
+
+.hero-text p{
+    margin-top:20px;
+    font-size:1.3rem;
+    max-width:550px;
+    color:#ddd;
+}
+
+.hero button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    background:#ffcc00;
+    color:black;
+    font-size:1rem;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:bold;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    background:white;
+}
+
+/* SECTIONS */
+
+section{
+    padding:100px 80px;
+}
+
+.section-title{
+    font-size:3rem;
+    font-family:'Bebas Neue',sans-serif;
+    margin-bottom:40px;
+    color:#ffcc00;
+    text-align:center;
+    letter-spacing:2px;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about-text p{
+    font-size:1.1rem;
+    line-height:1.9;
+    color:#ccc;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.5s;
+}
+
+.gallery img:hover{
+    transform:translateY(-10px) scale(1.03);
+    filter:brightness(1.2);
+}
+
+/* CONTACT FORM */
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+}
+
+.contact-form{
+    display:flex;
+    flex-direction:column;
+}
+
+.contact-form input,
+.contact-form textarea{
+    margin-bottom:20px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#222;
+    color:white;
+}
+
+.contact-form button{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#ffcc00;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact-form button:hover{
+    background:white;
+}
+
+.contact-info{
+    background:#1f1f1f;
+    padding:40px;
+    border-radius:20px;
+}
+
+.contact-info p{
+    margin-bottom:20px;
+    color:#ddd;
+    line-height:1.7;
+}
+
+.contact-info a{
+    color:#ffcc00;
+    text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+    background:black;
+    text-align:center;
+    padding:30px;
+    color:#aaa;
+    border-top:1px solid #333;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero-text h1{
+        font-size:4rem;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    section{
+        padding:80px 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">KINO ZONA</div>
+
+    <ul>
+        <li><a href="#pradzia">Pagrindinis</a></li>
+        <li><a href="#apie">Apie</a></li>
+        <li><a href="#galerija">Galerija</a></li>
+        <li><a href="#kontaktai">Kontaktai</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="pradzia">
+
+    <div class="hero-text">
+        <h1>KINO<br>PASAULIS</h1>
+
+        <p>
+            Pasinerk į filmų atmosferą, atrask įspūdingiausias istorijas,
+            legendinius aktorius ir kino magiją vienoje vietoje.
+        </p>
+
+        <button>Atrasti daugiau</button>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="apie">
+
+    <h2 class="section-title">APIE</h2>
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c">
+
+        <div class="about-text">
+            <p>
+                Kino Zona – moderni vieta filmų mėgėjams. Čia gali atrasti
+                naujausius kino pasaulio įkvėpimus, nuotraukas, atmosferą
+                ir emocijas, kurias suteikia filmai.
+            </p>
+
+            <p style="margin-top:20px;">
+                Svetainė sukurta žmonėms, kurie mėgsta kiną,
+                kūrybiškumą ir nepamirštamas istorijas.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="galerija">
+
+    <h2 class="section-title">GALERIJA</h2>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728" alt="Film camera">
+        <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31">
+        <img src="https://images.unsplash.com/photo-1585647347384-2593bc35786b">
+        <img src="https://images.unsplash.com/photo-1497032205916-ac775f0649ae">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1" alt="Watching movie">
+        <img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4" alt="Movie theater">
+        <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b">
+        <img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81">
+		<img src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6" alt="Cinema lights">
+		<img src="https://images.unsplash.com/photo-1460881680858-30d872d5b530" alt="Cinema projector">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26" alt="Cinema screen">
+        
+
+    </div>
+
+</section>
+
+<!-- CONTACTS -->
+
+<section id="kontaktai">
+
+    <h2 class="section-title">KONTAKTAI</h2>
+
+    <div class="contact-container">
+
+        <form class="contact-form">
+
+            <input type="text" placeholder="Jūsų vardas">
+
+            <input type="email" placeholder="El. paštas">
+
+            <textarea rows="6" placeholder="Jūsų žinutė"></textarea>
+
+            <button>Siųsti žinutę</button>
+
+        </form>
+
+        <div class="contact-info">
+
+            <p><strong>El. paštas:</strong><br> info@kinozona.lt</p>
+
+            <p><strong>Adresas:</strong><br> Gedimino pr. 25, Vilnius</p>
+
+            <p>
+                <strong>Google Maps:</strong><br>
+                <a href="https://maps.google.com" target="_blank">
+                    Peržiūrėti vietą žemėlapyje
+                </a>
+            </p>
+
+            <p>
+                <strong>Instagram:</strong><br>
+                <a href="#">@kinozona</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 KINO ZONA | Svetainė sukurta kino mėgėjams ir filmų pasaulio gerbėjams.
+
+</footer>
+
+</body>
+</html>
